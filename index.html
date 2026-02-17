@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eddiebookverse - Your universe of digital knowledge. High-quality eBooks on entrepreneurship, personal development, wellness, and African culture.">
+    <meta name="keywords" content="ebooks, digital books, African culture, entrepreneurship, personal development, wellness">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    <title>Eddiebookverse.Ug - Your Universe of Knowledge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a5f;
+            --secondary-color: #2c5f8f;
+            --accent-color: #e74c3c;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f5f5f5;
+            --success-color: #27ae60;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Header */
+        header {
+            background: #000;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .currency-selector {
+            background: transparent;
+            color: white;
+            border: 1px solid #444;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .currency-selector:hover {
+            border-color: #666;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.9) 0%, rgba(44, 95, 143, 0.85) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23234d3f" width="1200" height="600"/><circle cx="200" cy="150" r="80" fill="%23ffffff" opacity="0.05"/><circle cx="900" cy="400" r="120" fill="%23ffffff" opacity="0.05"/><circle cx="1100" cy="200" r="60" fill="%23ffffff" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 60px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 3vw, 22px);
+            opacity: 0.95;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 5vw, 36px);
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 420px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent-color);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.4);
+        }
+
+        .product-info {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            line-height: 1.4;
+            min-height: 48px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 18px;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-buy:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            font-size: clamp(18px, 3vw, 24px);
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: transparent;
+            color: var(--primary-color);
+            text-decoration: none;
+            border: 2px solid var(--primary-color);
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .shop-now-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Split Section */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 550px;
+            align-items: stretch;
+        }
+
+        .split-image {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.3), rgba(46, 213, 115, 0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect fill="%2327ae60" width="600" height="600"/><path d="M0,300 Q150,200 300,300 T600,300 L600,600 L0,600 Z" fill="%23ffffff" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .split-content {
+            padding: clamp(40px, 8vw, 80px);
+            background: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-content h2 {
+            font-size: clamp(28px, 5vw, 40px);
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .split-content p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        /* Catalog Page */
+        .catalog-header {
+            padding: 40px 20px;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .catalog-controls {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .catalog-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-light);
+            border-color: var(--primary-color);
+        }
+
+        .item-count {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Product Page */
+        .product-page {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .product-gallery {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 650px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .thumbnail {
+            min-width: 100px;
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .product-details {
+            padding-top: 20px;
+        }
+
+        .product-details h1 {
+            font-size: clamp(24px, 4vw, 36px);
+            margin-bottom: 20px;
+            line-height: 1.3;
+            color: var(--text-dark);
+        }
+
+        .price-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 8px;
+        }
+
+        .current-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .original-price-large {
+            font-size: 22px;
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 12px;
+        }
+
+        .savings-badge {
+            display: inline-block;
+            margin-left: 12px;
+            padding: 4px 12px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .quantity-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 45px;
+            height: 45px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: background 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: var(--bg-light);
+        }
+
+        .qty-input {
+            width: 70px;
+            height: 45px;
+            text-align: center;
+            border: none;
+            border-left: 2px solid #ddd;
+            border-right: 2px solid #ddd;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.3);
+        }
+
+        .buy-now-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .buy-now-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .product-description-full {
+            margin-top: 40px;
+            padding: 25px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .product-features {
+            margin-top: 30px;
+        }
+
+        .product-features h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .product-features ul {
+            padding-left: 20px;
+            line-height: 2;
+        }
+
+        .product-features li {
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        /* Checkout Page */
+        .checkout-page {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .checkout-header h1 {
+            font-size: 32px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .secure-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--success-color);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .order-summary {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .order-summary h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 2px solid var(--text-dark);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .checkout-section {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .checkout-section h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .payment-option {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-color);
+            background: #f8f9fa;
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary-color);
+            background: #e8f4f8;
+        }
+
+        .complete-order-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .complete-order-btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        .contact-info {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .contact-item strong {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .contact-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        .contact-note {
+            margin-top: 30px;
+            color: var(--text-light);
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .newsletter p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .newsletter-form {
+            max-width: 550px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 16px 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            font-size: 15px;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            background: white;
+            border-color: white;
+        }
+
+        .newsletter-btn {
+            padding: 16px 35px;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: white;
+            padding: 50px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Page System */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Related Products */
+        .related-products {
+            margin-top: 80px;
+            padding: 60px 20px;
+            background: var(--bg-light);
+            border-radius: 12px;
+        }
+
+        .related-products h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success-color);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .split-section {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .split-image {
+                min-height: 400px;
+            }
+
+            .product-page {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .product-gallery {
+                position: relative;
+                top: 0;
+            }
+
+            .main-image {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 20px;
+            }
+
+            .product-image {
+                height: 280px;
+            }
+
+            .product-info {
+                padding: 16px;
+            }
+
+            .product-title {
+                font-size: 15px;
+                min-height: 40px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+                min-height: 500px;
+            }
+
+            .section {
+                padding: 50px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                width: 100%;
+                min-width: 100%;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+            }
+
+            nav.mobile-active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .catalog-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        🎉 Shop our latest arrivals - Limited time offers!
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a class="logo" onclick="showPage('home')">📚 Eddiebookverse.Ug</a>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('catalog')">Catalog</a></li>
+                    <li><a onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <select class="currency-selector">
+                    <option>USD $</option>
+                    <option>UGX</option>
+                </select>
+                <button class="icon-btn" title="Search">🔍</button>
+                <button class="icon-btn" title="Account">👤</button>
+                <button class="icon-btn" title="Cart">🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Discover Your Next Adventure</h1>
+                <p>Unleash the power of imagination with every page you turn.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Featured products</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="showProduct(0)">
+                    <div class="product-image" style="background-image: url('african-beauty.jpg');">
+                        <span class="sale-badge">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">African beauty a global educational exploration</h3>
+                        <div class="product-price">
+                            $13 <span class="original-price">$23</span>
+                        </div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('African Beauty', 13)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showProduct(1)">
+                    <div class="product-image" style="background-image: url('entrepreneurship.jpg');">
+                        <span class="sale-badge">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Entrepreneurship skills for youths</h3>
+                        <div class="product-price">
+                            $5 <span class="original-price">$7</span>
+                        </div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('Entrepreneurship Skills', 5)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showProduct(2)">
+                    <div class="product-image" style="background-image: url('peace-freedom.jpg');"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">Peace and freedom</h3>
+                        <div class="product-price">$10</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('Peace and Freedom', 10)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showProduct(3)">
+                    <div class="product-image" style="background-image: url('21-day-reset.jpg');"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">The 21-Day life reset</h3>
+                        <div class="product-price">$12</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('21-Day Life Reset', 12)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about-section">
+            <p class="about-content">
+                We are dedicated to fostering a love for reading and learning by providing an extensive collection of books tailored for every age and interest. Our mission is to create a welcoming environment that encourages exploration and discovery.
+            </p>
+            <a href="#" class="shop-now-btn" onclick="showPage('catalog'); return false;">Shop now →</a>
+        </section>
+
+        <section class="split-section">
+            <div class="split-image"></div>
+            <div class="split-content">
+                <h2>Curated Selections</h2>
+                <p>Handpicked titles for every reader. Discover books that inspire, educate, and entertain.</p>
+                <a href="#" class="shop-now-btn" onclick="showPage('catalog'); return false;">Shop now</a>
+            </div>
+        </section>
+
+        <section class="split-section">
+            <div class="split-content">
+                <h2>Endless Reading Possibilities</h2>
+                <p>Explore a vast selection of genres and authors, all curated for your enjoyment. From personal development to cultural exploration.</p>
+                <a href="#" class="shop-now-btn" onclick="showPage('catalog'); return false;">Shop now</a>
+            </div>
+            <div class="split-image"></div>
+        </section>
+
+        <section class="contact-section">
+            <h2>Contact info:</h2>
+            <div class="contact-info">
+                <p class="contact-item"><strong>Email:</strong> <a href="mailto:edrinejohns05@gmail.com">edrinejohns05@gmail.com</a></p>
+                <p class="contact-item"><strong>Phone / WhatsApp:</strong> <a href="tel:+256701079804">+256 701079804</a></p>
+                <p class="contact-note">Get exclusive deals and early access to new products.</p>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Join Our Reading Community</h2>
+            <p>Subscribe to our newsletter for new releases, exclusive offers, and reading recommendations.</p>
+            <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- CATALOG PAGE -->
+    <div id="catalog" class="page">
+        <div class="catalog-header">
+            <div class="catalog-controls">
+                <h1 class="catalog-title">Products</h1>
+                <div class="filter-group">
+                    <button class="filter-btn">Availability ▼</button>
+                    <button class="filter-btn">Price ▼</button>
+                    <span class="item-count">4 items</span>
+                    <button class="filter-btn">Sort ▼</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="products-grid">
+                <div class="product-card" onclick="showProduct(0)">
+                    <div class="product-image" style="background-image: url('african-beauty.jpg');">
+                        <span class="sale-badge">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">African beauty a global educational exploration</h3>
+                        <div class="product-price">$13 <span class="original-price">$23</span></div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('African Beauty', 13)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showProduct(1)">
+                    <div class="product-image" style="background-image: url('entrepreneurship.jpg');">
+                        <span class="sale-badge">Sale</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Entrepreneurship skills for youths</h3>
+                        <div class="product-price">$5 <span class="original-price">$7</span></div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('Entrepreneurship Skills', 5)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showProduct(2)">
+                    <div class="product-image" style="background-image: url('peace-freedom.jpg');"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">Peace and freedom</h3>
+                        <div class="product-price">$10</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('Peace and Freedom', 10)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showProduct(3)">
+                    <div class="product-image" style="background-image: url('21-day-reset.jpg');"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">The 21-Day life reset</h3>
+                        <div class="product-price">$12</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); addToCart('21-Day Life Reset', 12)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <h2>Contact info:</h2>
+            <div class="contact-info">
+                <p class="contact-item"><strong>Email:</strong> <a href="mailto:edrinejohns05@gmail.com">edrinejohns05@gmail.com</a></p>
+                <p class="contact-item"><strong>Phone / WhatsApp:</strong> <a href="tel:+256701079804">+256 701079804</a></p>
+                <p class="contact-note">Get exclusive deals and early access to new products.</p>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Join Our Reading Community</h2>
+            <p>Subscribe to our newsletter for new releases and exclusive offers.</p>
+            <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- PRODUCT PAGE -->
+    <div id="product" class="page">
+        <div class="product-page">
+            <div class="product-gallery">
+                <div id="productMainImage" class="main-image" style="background-image: url('african-beauty.jpg');"></div>
+                <div class="thumbnail-gallery">
+                    <div class="thumbnail active" style="background-image: url('african-beauty.jpg');" onclick="changeProductImage('african-beauty.jpg', this)"></div>
+                </div>
+            </div>
+
+            <div class="product-details">
+                <h1 id="productTitle">African beauty a global educational exploration</h1>
+                
+                <div class="price-section">
+                    <span class="current-price" id="productPrice">$13.00</span>
+                    <span class="original-price-large" id="productOriginalPrice">$23.00</span>
+                    <span class="savings-badge">Save $10</span>
+                </div>
+
+                <div class="quantity-selector">
+                    <span class="quantity-label">Quantity:</span>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQuantity(-1)">−</button>
+                        <input type="number" class="qty-input" id="quantity" value="1" min="1" readonly>
+                        <button class="qty-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <button class="add-to-cart-btn" onclick="addToCart('African Beauty', 13)">
+                    <span>🛒</span>
+                    <span>Add to cart</span>
+                </button>
+
+                <button class="buy-now-btn" onclick="showPage('checkout')">
+                    Buy it now
+                </button>
+
+                <div class="product-description-full">
+                    <h3 style="margin-bottom: 15px; font-size: 20px;">About This Book</h3>
+                    <p>African beauty a global education exploration is a book written specifically to advocate for the beauty of Africa and expose the world to the African Global influence in this today modern world and also expose the world to the cultural norms and specific diversity in Africa.</p>
+                </div>
+
+                <div class="product-features">
+                    <h3>What You'll Get:</h3>
+                    <ul>
+                        <li>✓ Instant digital download</li>
+                        <li>✓ Available in PDF and EPUB formats</li>
+                        <li>✓ Read on any device</li>
+                        <li>✓ Lifetime access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="related-products">
+            <div class="section">
+                <h2>You may also like</h2>
+                <div class="products-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
+                    <div class="product-card" onclick="showProduct(2)">
+                        <div class="product-image" style="background-image: url('peace-freedom.jpg'); height: 320px;"></div>
+                        <div class="product-info">
+                            <h3 class="product-title">Peace and freedom</h3>
+                            <div class="product-price">$10</div>
+                        </div>
+                    </div>
+                    <div class="product-card" onclick="showProduct(1)">
+                        <div class="product-image" style="background-image: url('entrepreneurship.jpg'); height: 320px;">
+                            <span class="sale-badge">Sale</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Entrepreneurship skills for youths</h3>
+                            <div class="product-price">$5 <span class="original-price">$7</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="contact-section">
+            <h2>Contact info:</h2>
+            <div class="contact-info">
+                <p class="contact-item"><strong>Email:</strong> <a href="mailto:edrinejohns05@gmail.com">edrinejohns05@gmail.com</a></p>
+                <p class="contact-item"><strong>Phone / WhatsApp:</strong> <a href="tel:+256701079804">+256 701079804</a></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- CHECKOUT PAGE -->
+    <div id="checkout" class="page">
+        <div class="checkout-page">
+            <div class="checkout-header">
+                <h1>Eddiebookverse.Ug</h1>
+                <div class="secure-badge">
+                    <span>🔒</span>
+                    <span>Secure Checkout</span>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="order-item">
+                    <span>African Beauty eBook</span>
+                    <span>$13.00</span>
+                </div>
+                <div class="order-item">
+                    <span>Subtotal</span>
+                    <span>$13.00</span>
+                </div>
+                <div class="order-item">
+                    <strong>Total</strong>
+                    <strong>$13.00</strong>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Contact Information</h3>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" class="form-input" placeholder="you@example.com" required>
+                    <small style="color: #666; font-size: 13px;">Download link will be sent to this email</small>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Payment Method</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 20px;">All transactions are secure and encrypted.</p>
+                
+                <div class="payment-option selected">
+                    <strong>📱 Mobile Money</strong>
+                    <p style="font-size: 14px; color: #666; margin-top: 8px;">Transfers can also be made to mobile money</p>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>Billing Address</h3>
+                
+                <div class="form-group">
+                    <label>Country/Region *</label>
+                    <select class="form-input" required>
+                        <option>Uganda</option>
+                        <option>Kenya</option>
+                        <option>Tanzania</option>
+                        <option>Rwanda</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Address *</label>
+                    <input type="text" class="form-input" placeholder="Street address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Apartment, suite, etc. (optional)</label>
+                    <input type="text" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" class="form-input" required>
+                </div>
+            </div>
+
+            <button class="complete-order-btn" onclick="completeOrder()">
+                Complete Order
+            </button>
+
+            <div class="footer-links" style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #e0e0e0;">
+                <a href="#" onclick="showPage('home'); return false;">Refund policy</a>
+                <a href="#" onclick="showPage('home'); return false;">Shipping</a>
+                <a href="#" onclick="showPage('home'); return false;">Privacy policy</a>
+                <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="section">
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="contact-section">
+                    <h2>Get in Touch</h2>
+                    <div class="contact-info">
+                        <p class="contact-item">
+                            <strong>Email:</strong> 
+                            <a href="mailto:edrinejohns05@gmail.com">edrinejohns05@gmail.com</a>
+                        </p>
+                        <p class="contact-item">
+                            <strong>Phone / WhatsApp:</strong> 
+                            <a href="tel:+256701079804">+256 701079804</a>
+                        </p>
+                        <p class="contact-note">
+                            We typically respond within 24 hours. Get exclusive deals and early access to new products.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>Send us a message</h3>
+                    <form onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label>Name *</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject *</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea class="form-input" style="min-height: 150px; resize: vertical;" required></textarea>
+                        </div>
+                        <button type="submit" class="add-to-cart-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Join Our Reading Community</h2>
+            <p>Subscribe for new releases and exclusive offers.</p>
+            <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Eddiebookverse.Ug</h3>
+                <p>Your universe of digital knowledge. Empowering readers worldwide with quality eBooks.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('catalog')">Shop</a></li>
+                    <li><a onclick="showPage('about')">About Us</a></li>
+                    <li><a onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a onclick="showPage('home')">FAQ</a></li>
+                    <li><a onclick="showPage('home')">Refund Policy</a></li>
+                    <li><a onclick="showPage('home')">Privacy Policy</a></li>
+                    <li><a onclick="showPage('home')">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Eddiebookverse.Ug. All rights reserved. Built with ❤️ for readers worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 0,
+                title: 'African beauty a global educational exploration',
+                price: 13,
+                originalPrice: 23,
+                image: 'african-beauty.jpg',
+                description: 'African beauty a global education exploration is a book written specifically to advocate for the beauty of Africa and expose the world to the African Global influence in this today modern world and also expose the world to the cultural norms and specific diversity in Africa.'
+            },
+            {
+                id: 1,
+                title: 'Entrepreneurship skills for youths',
+                price: 5,
+                originalPrice: 7,
+                image: 'entrepreneurship.jpg',
+                description: 'Learn essential entrepreneurship skills designed specifically for young people. Build your business mindset and practical skills.'
+            },
+            {
+                id: 2,
+                title: 'Peace and freedom',
+                price: 10,
+                originalPrice: null,
+                image: 'peace-freedom.jpg',
+                description: 'A simple guide for relaxation and inner peace. Discover techniques for mindfulness and mental well-being.'
+            },
+            {
+                id: 3,
+                title: 'The 21-Day life reset',
+                price: 12,
+                originalPrice: null,
+                image: '21-day-reset.jpg',
+                description: 'A practical step-by-step program to stop feeling lost, build discipline, and take back control of your life.'
+            }
+        ];
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show Product Details
+        function showProduct(productId) {
+            const product = products[productId];
+            document.getElementById('productMainImage').style.backgroundImage = `url('${product.image}')`;
+            document.getElementById('productTitle').textContent = product.title;
+            document.getElementById('productPrice').textContent = `$${product.price}.00`;
+            
+            if (product.originalPrice) {
+                document.getElementById('productOriginalPrice').textContent = `$${product.originalPrice}.00`;
+                document.getElementById('productOriginalPrice').style.display = 'inline';
+            } else {
+                document.getElementById('productOriginalPrice').style.display = 'none';
+            }
+            
+            showPage('product');
+        }
+
+        // Change Product Image
+        function changeProductImage(imageSrc, element) {
+            document.getElementById('productMainImage').style.backgroundImage = `url('${imageSrc}')`;
+            document.querySelectorAll('.thumbnail').forEach(thumb => thumb.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Quantity Controls
+        function changeQuantity(change) {
+            const input = document.getElementById('quantity');
+            let value = parseInt(input.value) + change;
+            if (value < 1) value = 1;
+            if (value > 99) value = 99;
+            input.value = value;
+        }
+
+        // Add to Cart
+        function addToCart(productName, price) {
+            showToast(`✓ ${productName} added to cart ($${price})`);
+        }
+
+        // Complete Order
+        function completeOrder() {
+            showToast('✓ Order placed successfully! Check your email for download instructions.');
+            setTimeout(() => {
+                showPage('home');
+            }, 2000);
+        }
+
+        // Newsletter Submit
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            showToast('✓ Thank you for subscribing!');
+            event.target.reset();
+        }
+
+        // Contact Form Submit
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            showToast('✓ Message sent! We\'ll get back to you within 24 hours.');
+            event.target.reset();
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('mobile-active');
+        }
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
